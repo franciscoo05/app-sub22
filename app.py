@@ -9,7 +9,7 @@ planos = pd.read_csv("planos.csv")
 
 st.title("Plano Físico Sub-22")
 
-aba_plano, aba_biblioteca = st.tabs(["Plano Individual", "Biblioteca de Exercícios"])
+aba_biblioteca, aba_plano = st.tabs(["Biblioteca de Exercícios", "Plano Individual"])
 
 # --- ABA 1: PLANO INDIVIDUAL ---
 with aba_plano:
