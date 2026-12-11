@@ -12,7 +12,7 @@ URL_PLANOS = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out
 exercicios = pd.read_csv(URL_EXERCICIOS).dropna(subset=["exercicio"])
 planos = pd.read_csv(URL_PLANOS).dropna(subset=["jogador"])
 
-st.title("Plano Físico Sub-22")
+st.title("GDA Performance e Treinos")
 
 aba_biblioteca, aba_plano = st.tabs(["Biblioteca de Exercícios", "Plano Individual"])
 
