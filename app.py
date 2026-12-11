@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Sub-22 | Treino e Exercícios", layout="centered")
+st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 
 SHEET_ID = "15-eME43HfU43bTaHRmsgWFfq2Rq-Hetd4RZs3Mwh3ME"
 
