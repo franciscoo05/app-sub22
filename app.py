@@ -9,18 +9,29 @@ st.markdown("""
         background-color: #007A18;
     }
 
+    /* Margem extra no fundo para compensar a barra oculta */
+    .block-container {
+        padding-bottom: 65px !important;
+    }
+
     /* Títulos e textos gerais sobre o fundo verde em branco */
     h1, h2, h3, .stMarkdown p, [data-testid="stWidgetLabel"] p {
         color: #FFFFFF !important;
     }
 
-    /* Separadores (Biblioteca de Exercícios / Plano Individual) */
-    button[data-baseweb="tab"] p {
+    /* Separadores (Biblioteca de Exercícios / Plano Individual) em branco */
+    button[data-baseweb="tab"],
+    button[data-baseweb="tab"] p,
+    button[data-baseweb="tab"] span,
+    button[data-baseweb="tab"] div {
         color: #FFFFFF !important;
         font-weight: 600 !important;
     }
     div[data-baseweb="tab-highlight"] {
         background-color: #FFFFFF !important;
+    }
+    div[data-baseweb="tab-border"] {
+        background-color: rgba(255, 255, 255, 0.35) !important;
     }
 
     /* Botões em branco com letra verde */
@@ -35,18 +46,34 @@ st.markdown("""
         color: #007A18 !important;
     }
 
-    /* Caixas de seleção e pesquisa em branco com letra verde */
+    /* Caixas de seleção ("Todas") e pesquisa em branco com letra verde */
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    div[data-baseweb="select"] span,
-    div[data-baseweb="select"] svg,
+    div[data-baseweb="select"] *,
     div[data-baseweb="input"] input {
         color: #007A18 !important;
         -webkit-text-fill-color: #007A18 !important;
+    }
+
+    /* Opções dentro do menu aberto (Força, Mobilidade, Prevenção...) */
+    div[data-baseweb="popover"] ul,
+    ul[role="listbox"] {
+        background-color: #FFFFFF !important;
+    }
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="popover"] li *,
+    ul[role="listbox"] li,
+    ul[role="listbox"] li * {
+        color: #007A18 !important;
+        background-color: #FFFFFF !important;
+    }
+    ul[role="listbox"] li:hover,
+    ul[role="listbox"] li[aria-selected="true"] {
+        background-color: #E6F4EA !important;
     }
 
     /* Cartões dos exercícios (expanders) em branco com letra verde */
