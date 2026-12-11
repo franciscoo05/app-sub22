@@ -5,7 +5,7 @@ st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 st.markdown("""
     <style>
     /* Fundo principal da página */
-    .stApp, [data-testid="stAppViewContainer"] {
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
         background-color: #007A18 !important;
     }
 
@@ -14,58 +14,45 @@ st.markdown("""
         padding-bottom: 65px !important;
     }
 
-    /* Títulos e textos gerais sobre o fundo verde em branco */
-    [data-testid="stAppViewContainer"] h1,
-    [data-testid="stAppViewContainer"] h2,
-    [data-testid="stAppViewContainer"] h3,
-    [data-testid="stAppViewContainer"] .stMarkdown p,
-    [data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p {
+    /* Título principal e etiquetas ("Objetivo:", "Pesquisar exercício:") em branco */
+    h1,
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label {
         color: #FFFFFF !important;
     }
 
-    /* Separadores (Biblioteca de Exercícios / Plano Individual) em branco */
-    [data-testid="stAppViewContainer"] [data-testid="stTabs"] button[role="tab"],
-    [data-testid="stAppViewContainer"] [data-testid="stTabs"] button[role="tab"] * {
+    /* Separadores (Biblioteca de Exercícios / Plano Individual) e linha ativa em branco */
+    div[data-baseweb="tab-list"] button[data-baseweb="tab"],
+    div[data-baseweb="tab-list"] button[data-baseweb="tab"] p,
+    div[data-baseweb="tab-list"] button[data-baseweb="tab"] span,
+    div[data-baseweb="tab-list"] button[data-baseweb="tab"] div {
         color: #FFFFFF !important;
         font-weight: 600 !important;
     }
-    [data-testid="stAppViewContainer"] [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    div[data-baseweb="tab-highlight"] {
         background-color: #FFFFFF !important;
     }
-    [data-testid="stAppViewContainer"] [data-testid="stTabs"] [data-baseweb="tab-border"] {
+    div[data-baseweb="tab-border"] {
         background-color: rgba(255, 255, 255, 0.35) !important;
     }
 
-    /* Botões em branco com letra verde */
-    [data-testid="stAppViewContainer"] .stButton > button,
-    [data-testid="stAppViewContainer"] .stFormSubmitButton > button,
-    [data-testid="stAppViewContainer"] a[data-testid="stBaseLinkButton-secondary"] {
-        background-color: #FFFFFF !important;
-        color: #007A18 !important;
-        border: 2px solid #FFFFFF !important;
-        border-radius: 10px !important;
-        font-weight: 700 !important;
-    }
-    [data-testid="stAppViewContainer"] .stButton > button *,
-    [data-testid="stAppViewContainer"] .stFormSubmitButton > button *,
-    [data-testid="stAppViewContainer"] a[data-testid="stBaseLinkButton-secondary"] * {
-        color: #007A18 !important;
-    }
-
-    /* Caixas de seleção ("Todas") e pesquisa em branco com letra verde */
-    [data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
-    [data-testid="stAppViewContainer"] [data-baseweb="input"] > div {
+    /* Caixas de seleção e pesquisa em branco com letra preta */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    [data-testid="stAppViewContainer"] [data-baseweb="select"] *,
-    [data-testid="stAppViewContainer"] [data-baseweb="input"] input {
-        color: #007A18 !important;
-        -webkit-text-fill-color: #007A18 !important;
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] div,
+    div[data-baseweb="select"] svg,
+    div[data-baseweb="input"] input {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Opções dentro do menu aberto (Força, Mobilidade, Prevenção...) */
+    /* Opções dentro do menu aberto em branco com letra preta */
     div[data-baseweb="popover"] ul,
     ul[role="listbox"] {
         background-color: #FFFFFF !important;
@@ -74,24 +61,55 @@ st.markdown("""
     div[data-baseweb="popover"] li *,
     ul[role="listbox"] li,
     ul[role="listbox"] li * {
-        color: #007A18 !important;
+        color: #111111 !important;
         background-color: #FFFFFF !important;
     }
     ul[role="listbox"] li:hover,
     ul[role="listbox"] li[aria-selected="true"] {
-        background-color: #E6F4EA !important;
+        background-color: #E5E7EB !important;
     }
 
-    /* Cartões dos exercícios (expanders) em branco com letra verde */
-    [data-testid="stAppViewContainer"] [data-testid="stExpander"] {
+    /* Cartões da Biblioteca de Exercícios em branco com letra preta */
+    div[data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    [data-testid="stAppViewContainer"] [data-testid="stExpander"] summary,
-    [data-testid="stAppViewContainer"] [data-testid="stExpander"] summary *,
-    [data-testid="stAppViewContainer"] [data-testid="stExpanderDetails"] * {
-        color: #007A18 !important;
+    div[data-testid="stExpander"] summary,
+    div[data-testid="stExpander"] summary p,
+    div[data-testid="stExpander"] summary span,
+    div[data-testid="stExpander"] summary svg,
+    div[data-testid="stExpanderDetails"],
+    div[data-testid="stExpanderDetails"] p,
+    div[data-testid="stExpanderDetails"] span,
+    div[data-testid="stExpanderDetails"] li,
+    div[data-testid="stExpanderDetails"] strong,
+    div[data-testid="stExpanderDetails"] small {
+        color: #111111 !important;
+    }
+
+    /* Cartões do Plano Individual em branco com letra preta */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
+        border-radius: 10px !important;
+        border: none !important;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] h2,
+    div[data-testid="stVerticalBlockBorderWrapper"] h3,
+    div[data-testid="stVerticalBlockBorderWrapper"] p,
+    div[data-testid="stVerticalBlockBorderWrapper"] span,
+    div[data-testid="stVerticalBlockBorderWrapper"] strong,
+    div[data-testid="stVerticalBlockBorderWrapper"] small {
+        color: #111111 !important;
+    }
+
+    /* Caixas de nota técnica / aviso */
+    div[data-testid="stAlert"] {
+        background-color: #F3F4F6 !important;
+        border-radius: 8px !important;
+    }
+    div[data-testid="stAlert"] p {
+        color: #111111 !important;
     }
     </style>
 """, unsafe_allow_html=True)
