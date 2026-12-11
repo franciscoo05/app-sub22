@@ -97,12 +97,17 @@ st.markdown("""
         -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Caixas de nota técnica / aviso */
-    html body div[data-testid="stAlert"] {
-        background-color: #F3F4F6 !important;
-        border-radius: 8px !important;
+    /* Caixas de aviso e foco técnico em branco com letra preta */
+    html body [data-testid="stAlert"],
+    html body [data-testid="stNotification"],
+    html body div[role="alert"] {
+        background-color: #FFFFFF !important;
+        border-radius: 10px !important;
+        border: none !important;
     }
-    html body div[data-testid="stAlert"] * {
+    html body [data-testid="stAlert"] *,
+    html body [data-testid="stNotification"] *,
+    html body div[role="alert"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
