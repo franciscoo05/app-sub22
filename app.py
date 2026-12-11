@@ -5,42 +5,44 @@ st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 st.markdown("""
     <style>
   /* Fundo principal da página */
-    html body .stApp,
+    html body [data-testid="stApp"],
     html body [data-testid="stAppViewContainer"],
     html body [data-testid="stHeader"] {
         background-color: #007A18 !important;
     }
 
     /* Margem extra no fundo para compensar a barra oculta */
-    html body .stApp .block-container {
+    html body .block-container {
         padding-bottom: 65px !important;
     }
 
     /* Título principal e etiquetas ("Objetivo:", "Pesquisar exercício:", "Seleciona o teu nome:") em branco */
-    html body .stApp h1,
-    html body .stApp [data-testid="stWidgetLabel"],
-    html body .stApp [data-testid="stWidgetLabel"] * {
+    html body h1,
+    html body [data-testid="stWidgetLabel"],
+    html body [data-testid="stWidgetLabel"] * {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
     }
 
-    /* Caixas de seleção ("Todas" / Nome) e pesquisa em branco com letra preta */
-    html body .stApp [data-baseweb="select"] > div,
-    html body .stApp [data-baseweb="input"] > div,
-    html body .stApp [data-baseweb="base-input"] {
+    /* Caixas de seleção ("Todas" / Nome) e pesquisa em branco com letra e seta pretas */
+    html body [data-baseweb="select"] > div,
+    html body [data-baseweb="input"] > div,
+    html body [data-baseweb="base-input"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    html body .stApp [data-baseweb="select"] *,
-    html body .stApp [data-baseweb="input"] input,
-    html body .stApp [data-baseweb="base-input"] input {
+    html body [data-baseweb="select"],
+    html body [data-baseweb="select"] *,
+    html body [data-baseweb="input"] input,
+    html body [data-baseweb="base-input"],
+    html body [data-baseweb="base-input"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
         caret-color: #111111 !important;
     }
-    html body .stApp [data-baseweb="select"] svg,
-    html body .stApp [data-baseweb="select"] svg * {
+    html body [data-baseweb="select"] svg,
+    html body [data-baseweb="select"] svg * {
         color: #111111 !important;
         fill: #111111 !important;
     }
@@ -67,40 +69,40 @@ st.markdown("""
     }
 
     /* Cartões da Biblioteca de Exercícios em branco com letra preta */
-    html body .stApp div[data-testid="stExpander"] {
+    html body div[data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    html body .stApp div[data-testid="stExpander"] summary,
-    html body .stApp div[data-testid="stExpander"] summary *,
-    html body .stApp div[data-testid="stExpanderDetails"],
-    html body .stApp div[data-testid="stExpanderDetails"] * {
+    html body div[data-testid="stExpander"] summary,
+    html body div[data-testid="stExpander"] summary *,
+    html body div[data-testid="stExpanderDetails"],
+    html body div[data-testid="stExpanderDetails"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
-    html body .stApp div[data-testid="stExpander"] svg,
-    html body .stApp div[data-testid="stExpander"] svg * {
+    html body div[data-testid="stExpander"] svg,
+    html body div[data-testid="stExpander"] svg * {
         fill: #111111 !important;
     }
 
     /* Cartões do Plano Individual em branco com letra preta */
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] {
+    html body div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] * {
+    html body div[data-testid="stVerticalBlockBorderWrapper"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
 
     /* Caixas de nota técnica / aviso */
-    html body .stApp div[data-testid="stAlert"] {
+    html body div[data-testid="stAlert"] {
         background-color: #F3F4F6 !important;
         border-radius: 8px !important;
     }
-    html body .stApp div[data-testid="stAlert"] * {
+    html body div[data-testid="stAlert"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
