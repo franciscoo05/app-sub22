@@ -2,7 +2,70 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
+st.markdown("""
+    <style>
+    /* Fundo principal da página */
+    .stApp {
+        background-color: #007A18;
+    }
 
+    /* Títulos e textos gerais sobre o fundo verde em branco */
+    h1, h2, h3, .stMarkdown p, [data-testid="stWidgetLabel"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* Separadores (Biblioteca de Exercícios / Plano Individual) */
+    button[data-baseweb="tab"] p {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+    }
+    div[data-baseweb="tab-highlight"] {
+        background-color: #FFFFFF !important;
+    }
+
+    /* Botões em branco com letra verde */
+    .stButton > button, .stFormSubmitButton > button, a[data-testid="stBaseLinkButton-secondary"] {
+        background-color: #FFFFFF !important;
+        color: #007A18 !important;
+        border: 2px solid #FFFFFF !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+    }
+    .stButton > button p, .stFormSubmitButton > button p, a[data-testid="stBaseLinkButton-secondary"] p {
+        color: #007A18 !important;
+    }
+
+    /* Caixas de seleção e pesquisa em branco com letra verde */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
+        background-color: #FFFFFF !important;
+        border-radius: 10px !important;
+        border: none !important;
+    }
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] svg,
+    div[data-baseweb="input"] input {
+        color: #007A18 !important;
+        -webkit-text-fill-color: #007A18 !important;
+    }
+
+    /* Cartões dos exercícios (expanders) em branco com letra verde */
+    div[data-testid="stExpander"] {
+        background-color: #FFFFFF !important;
+        border-radius: 10px !important;
+        border: none !important;
+    }
+    div[data-testid="stExpander"] summary,
+    div[data-testid="stExpander"] summary p,
+    div[data-testid="stExpander"] summary svg,
+    div[data-testid="stExpanderDetails"] p,
+    div[data-testid="stExpanderDetails"] li,
+    div[data-testid="stExpanderDetails"] span,
+    div[data-testid="stExpanderDetails"] strong {
+        color: #007A18 !important;
+    }
+    </style>
+""", unsafe_allow_html=True)
 SHEET_ID = "15-eME43HfU43bTaHRmsgWFfq2Rq-Hetd4RZs3Mwh3ME"
 
 URL_EXERCICIOS = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Exercicios"
@@ -12,7 +75,11 @@ URL_PLANOS = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out
 exercicios = pd.read_csv(URL_EXERCICIOS).dropna(subset=["exercicio"])
 planos = pd.read_csv(URL_PLANOS).dropna(subset=["jogador"])
 
-st.title("GDA Performance e Treinos")
+col_logo, col_titulo = st.columns([1, 5])
+with col_logo:
+    st.image("logo.png", width=65)
+with col_titulo:
+    st.title("GDA Performance e Treinos")
 
 aba_biblioteca, aba_plano = st.tabs(["Biblioteca de Exercícios", "Plano Individual"])
 
