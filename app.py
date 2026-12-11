@@ -22,18 +22,19 @@ st.markdown("""
         color: #FFFFFF !important;
     }
 
-    /* Separadores (Biblioteca de Exercícios / Plano Individual) e linha ativa em branco */
-    div[data-baseweb="tab-list"] button[data-baseweb="tab"],
-    div[data-baseweb="tab-list"] button[data-baseweb="tab"] p,
-    div[data-baseweb="tab-list"] button[data-baseweb="tab"] span,
-    div[data-baseweb="tab-list"] button[data-baseweb="tab"] div {
+/* Separadores (Biblioteca de Exercícios / Plano Individual) e linha ativa em branco */
+    .stApp button[role="tab"],
+    .stApp button[role="tab"] *,
+    .stApp button[data-baseweb="tab"],
+    .stApp button[data-baseweb="tab"] * {
         color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
         font-weight: 600 !important;
     }
-    div[data-baseweb="tab-highlight"] {
+    .stApp [data-baseweb="tab-highlight"] {
         background-color: #FFFFFF !important;
     }
-    div[data-baseweb="tab-border"] {
+    .stApp [data-baseweb="tab-border"] {
         background-color: rgba(255, 255, 255, 0.35) !important;
     }
 
