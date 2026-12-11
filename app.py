@@ -4,7 +4,7 @@ import streamlit as st
 st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 st.markdown("""
     <style>
-   /* Fundo principal da página */
+  /* Fundo principal da página */
     html body .stApp,
     html body [data-testid="stAppViewContainer"],
     html body [data-testid="stHeader"] {
@@ -19,55 +19,50 @@ st.markdown("""
     /* Título principal e etiquetas ("Objetivo:", "Pesquisar exercício:", "Seleciona o teu nome:") em branco */
     html body .stApp h1,
     html body .stApp [data-testid="stWidgetLabel"],
-    html body .stApp [data-testid="stWidgetLabel"] p,
-    html body .stApp [data-testid="stWidgetLabel"] label {
+    html body .stApp [data-testid="stWidgetLabel"] * {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
     }
 
     /* Caixas de seleção ("Todas" / Nome) e pesquisa em branco com letra preta */
-    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
-    html body .stApp [data-testid="stTextInput"] [data-baseweb="input"] > div {
+    html body .stApp [data-baseweb="select"] > div,
+    html body .stApp [data-baseweb="input"] > div,
+    html body .stApp [data-baseweb="base-input"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] div,
-    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] span,
-    html body .stApp [data-testid="stTextInput"] [data-baseweb="input"] input {
+    html body .stApp [data-baseweb="select"] *,
+    html body .stApp [data-baseweb="input"] input,
+    html body .stApp [data-baseweb="base-input"] input {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
         caret-color: #111111 !important;
     }
-    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+    html body .stApp [data-baseweb="select"] svg,
+    html body .stApp [data-baseweb="select"] svg * {
         color: #111111 !important;
         fill: #111111 !important;
     }
 
     /* Menu suspenso aberto (Força, Mobilidade, Prevenção, Jogadores...) em branco com letra preta */
-    html body div[data-baseweb="popover"][data-baseweb="popover"],
-    html body div[data-baseweb="popover"][data-baseweb="popover"] > div,
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"],
-    html body ul[role="listbox"][role="listbox"] {
+    html body div[data-baseweb="popover"],
+    html body div[data-baseweb="popover"] > div,
+    html body [data-testid="stSelectboxVirtualDropdown"],
+    html body [role="listbox"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
     }
-    html body div[data-baseweb="popover"][data-baseweb="popover"] li,
-    html body div[data-baseweb="popover"][data-baseweb="popover"] li div,
-    html body div[data-baseweb="popover"][data-baseweb="popover"] li span,
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li,
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li div,
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li span,
-    html body ul[role="listbox"][role="listbox"] li,
-    html body ul[role="listbox"][role="listbox"] li * {
+    html body div[data-baseweb="popover"] *,
+    html body [data-testid="stSelectboxVirtualDropdown"] *,
+    html body [role="listbox"] *,
+    html body [role="option"],
+    html body [role="option"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
-        background-color: #FFFFFF !important;
     }
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li:hover,
-    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
-    html body ul[role="listbox"][role="listbox"] li:hover,
-    html body ul[role="listbox"][role="listbox"] li[aria-selected="true"] {
+    html body [role="option"]:hover,
+    html body [role="option"][aria-selected="true"] {
         background-color: #E5E7EB !important;
     }
 
@@ -84,6 +79,10 @@ st.markdown("""
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
+    html body .stApp div[data-testid="stExpander"] svg,
+    html body .stApp div[data-testid="stExpander"] svg * {
+        fill: #111111 !important;
+    }
 
     /* Cartões do Plano Individual em branco com letra preta */
     html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] {
@@ -91,12 +90,7 @@ st.markdown("""
         border-radius: 10px !important;
         border: none !important;
     }
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] h2,
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] h3,
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] p,
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] span,
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] strong,
-    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] small {
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
@@ -106,7 +100,7 @@ st.markdown("""
         background-color: #F3F4F6 !important;
         border-radius: 8px !important;
     }
-    html body .stApp div[data-testid="stAlert"] p {
+    html body .stApp div[data-testid="stAlert"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
