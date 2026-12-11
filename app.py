@@ -5,8 +5,8 @@ st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 st.markdown("""
     <style>
     /* Fundo principal da página */
-    .stApp {
-        background-color: #007A18;
+    .stApp, [data-testid="stAppViewContainer"] {
+        background-color: #007A18 !important;
     }
 
     /* Margem extra no fundo para compensar a barra oculta */
@@ -15,46 +15,52 @@ st.markdown("""
     }
 
     /* Títulos e textos gerais sobre o fundo verde em branco */
-    h1, h2, h3, .stMarkdown p, [data-testid="stWidgetLabel"] p {
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3,
+    [data-testid="stAppViewContainer"] .stMarkdown p,
+    [data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p {
         color: #FFFFFF !important;
     }
 
     /* Separadores (Biblioteca de Exercícios / Plano Individual) em branco */
-    button[data-baseweb="tab"],
-    button[data-baseweb="tab"] p,
-    button[data-baseweb="tab"] span,
-    button[data-baseweb="tab"] div {
+    [data-testid="stAppViewContainer"] [data-testid="stTabs"] button[role="tab"],
+    [data-testid="stAppViewContainer"] [data-testid="stTabs"] button[role="tab"] * {
         color: #FFFFFF !important;
         font-weight: 600 !important;
     }
-    div[data-baseweb="tab-highlight"] {
+    [data-testid="stAppViewContainer"] [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
         background-color: #FFFFFF !important;
     }
-    div[data-baseweb="tab-border"] {
+    [data-testid="stAppViewContainer"] [data-testid="stTabs"] [data-baseweb="tab-border"] {
         background-color: rgba(255, 255, 255, 0.35) !important;
     }
 
     /* Botões em branco com letra verde */
-    .stButton > button, .stFormSubmitButton > button, a[data-testid="stBaseLinkButton-secondary"] {
+    [data-testid="stAppViewContainer"] .stButton > button,
+    [data-testid="stAppViewContainer"] .stFormSubmitButton > button,
+    [data-testid="stAppViewContainer"] a[data-testid="stBaseLinkButton-secondary"] {
         background-color: #FFFFFF !important;
         color: #007A18 !important;
         border: 2px solid #FFFFFF !important;
         border-radius: 10px !important;
         font-weight: 700 !important;
     }
-    .stButton > button p, .stFormSubmitButton > button p, a[data-testid="stBaseLinkButton-secondary"] p {
+    [data-testid="stAppViewContainer"] .stButton > button *,
+    [data-testid="stAppViewContainer"] .stFormSubmitButton > button *,
+    [data-testid="stAppViewContainer"] a[data-testid="stBaseLinkButton-secondary"] * {
         color: #007A18 !important;
     }
 
     /* Caixas de seleção ("Todas") e pesquisa em branco com letra verde */
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div {
+    [data-testid="stAppViewContainer"] [data-baseweb="select"] > div,
+    [data-testid="stAppViewContainer"] [data-baseweb="input"] > div {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    div[data-baseweb="select"] *,
-    div[data-baseweb="input"] input {
+    [data-testid="stAppViewContainer"] [data-baseweb="select"] *,
+    [data-testid="stAppViewContainer"] [data-baseweb="input"] input {
         color: #007A18 !important;
         -webkit-text-fill-color: #007A18 !important;
     }
@@ -77,18 +83,14 @@ st.markdown("""
     }
 
     /* Cartões dos exercícios (expanders) em branco com letra verde */
-    div[data-testid="stExpander"] {
+    [data-testid="stAppViewContainer"] [data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    div[data-testid="stExpander"] summary,
-    div[data-testid="stExpander"] summary p,
-    div[data-testid="stExpander"] summary svg,
-    div[data-testid="stExpanderDetails"] p,
-    div[data-testid="stExpanderDetails"] li,
-    div[data-testid="stExpanderDetails"] span,
-    div[data-testid="stExpanderDetails"] strong {
+    [data-testid="stAppViewContainer"] [data-testid="stExpander"] summary,
+    [data-testid="stAppViewContainer"] [data-testid="stExpander"] summary *,
+    [data-testid="stAppViewContainer"] [data-testid="stExpanderDetails"] * {
         color: #007A18 !important;
     }
     </style>
