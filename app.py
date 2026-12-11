@@ -5,99 +5,108 @@ st.set_page_config(page_title="GDA Performance e Treinos", layout="centered")
 st.markdown("""
     <style>
    /* Fundo principal da página */
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    html body .stApp,
+    html body [data-testid="stAppViewContainer"],
+    html body [data-testid="stHeader"] {
         background-color: #007A18 !important;
     }
 
     /* Margem extra no fundo para compensar a barra oculta */
-    .block-container {
+    html body .stApp .block-container {
         padding-bottom: 65px !important;
     }
 
-    /* Título principal e etiquetas ("Objetivo:", "Pesquisar exercício:") em branco */
-    .stApp h1,
-    .stApp [data-testid="stWidgetLabel"],
-    .stApp [data-testid="stWidgetLabel"] p,
-    .stApp [data-testid="stWidgetLabel"] label {
+    /* Título principal e etiquetas ("Objetivo:", "Pesquisar exercício:", "Seleciona o teu nome:") em branco */
+    html body .stApp h1,
+    html body .stApp [data-testid="stWidgetLabel"],
+    html body .stApp [data-testid="stWidgetLabel"] p,
+    html body .stApp [data-testid="stWidgetLabel"] label {
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
     }
 
-    /* Caixas de seleção ("Todas") e pesquisa em branco com letra preta */
-    .stApp div[data-baseweb="select"] > div,
-    .stApp div[data-baseweb="input"] > div {
+    /* Caixas de seleção ("Todas" / Nome) e pesquisa em branco com letra preta */
+    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    html body .stApp [data-testid="stTextInput"] [data-baseweb="input"] > div {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    .stApp div[data-baseweb="select"] *,
-    .stApp div[data-baseweb="input"] input,
-    .stApp div[data-baseweb="input"] * {
+    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] div,
+    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] span,
+    html body .stApp [data-testid="stTextInput"] [data-baseweb="input"] input {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
+        caret-color: #111111 !important;
+    }
+    html body .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+        color: #111111 !important;
+        fill: #111111 !important;
     }
 
-    /* Menu suspenso aberto (Força, Mobilidade, Prevenção...) em branco com letra preta */
-    div[data-baseweb="popover"],
-    div[data-baseweb="popover"] > div,
-    div[data-baseweb="menu"],
-    ul[role="listbox"] {
+    /* Menu suspenso aberto (Força, Mobilidade, Prevenção, Jogadores...) em branco com letra preta */
+    html body div[data-baseweb="popover"][data-baseweb="popover"],
+    html body div[data-baseweb="popover"][data-baseweb="popover"] > div,
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"],
+    html body ul[role="listbox"][role="listbox"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
     }
-    div[data-baseweb="popover"] li,
-    div[data-baseweb="popover"] li *,
-    ul[role="listbox"] li,
-    ul[role="listbox"] li *,
-    li[role="option"],
-    li[role="option"] * {
+    html body div[data-baseweb="popover"][data-baseweb="popover"] li,
+    html body div[data-baseweb="popover"][data-baseweb="popover"] li div,
+    html body div[data-baseweb="popover"][data-baseweb="popover"] li span,
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li,
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li div,
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li span,
+    html body ul[role="listbox"][role="listbox"] li,
+    html body ul[role="listbox"][role="listbox"] li * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
         background-color: #FFFFFF !important;
     }
-    ul[role="listbox"] li:hover,
-    ul[role="listbox"] li[aria-selected="true"],
-    li[role="option"]:hover,
-    li[role="option"][aria-selected="true"] {
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li:hover,
+    html body [data-testid="stSelectboxVirtualDropdown"][data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
+    html body ul[role="listbox"][role="listbox"] li:hover,
+    html body ul[role="listbox"][role="listbox"] li[aria-selected="true"] {
         background-color: #E5E7EB !important;
     }
 
     /* Cartões da Biblioteca de Exercícios em branco com letra preta */
-    .stApp div[data-testid="stExpander"] {
+    html body .stApp div[data-testid="stExpander"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    .stApp div[data-testid="stExpander"] summary,
-    .stApp div[data-testid="stExpander"] summary *,
-    .stApp div[data-testid="stExpanderDetails"],
-    .stApp div[data-testid="stExpanderDetails"] * {
+    html body .stApp div[data-testid="stExpander"] summary,
+    html body .stApp div[data-testid="stExpander"] summary *,
+    html body .stApp div[data-testid="stExpanderDetails"],
+    html body .stApp div[data-testid="stExpanderDetails"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
 
     /* Cartões do Plano Individual em branco com letra preta */
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] {
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF !important;
         border-radius: 10px !important;
         border: none !important;
     }
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] h2,
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] h3,
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] p,
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] span,
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] strong,
-    .stApp div[data-testid="stVerticalBlockBorderWrapper"] small {
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] h2,
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] h3,
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] p,
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] span,
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] strong,
+    html body .stApp div[data-testid="stVerticalBlockBorderWrapper"] small {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
 
     /* Caixas de nota técnica / aviso */
-    .stApp div[data-testid="stAlert"] {
+    html body .stApp div[data-testid="stAlert"] {
         background-color: #F3F4F6 !important;
         border-radius: 8px !important;
     }
-    .stApp div[data-testid="stAlert"] p {
+    html body .stApp div[data-testid="stAlert"] p {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
