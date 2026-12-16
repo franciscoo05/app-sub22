@@ -135,7 +135,7 @@ with col_logo:
 with col_titulo:
     st.title("GDA Performance e Treinos")
 
-aba_biblioteca, aba_plano = st.tabs(["Biblioteca de Exercícios", "Plano Individual"])
+aba_biblioteca, aba_plano = st.tabs(["Biblioteca de Exercícios", "Planos de Treino"])
 
 # --- ABA 1: BIBLIOTECA DE EXERCÍCIOS ---
 with aba_biblioteca:
@@ -157,16 +157,16 @@ with aba_biblioteca:
             st.caption(f"Material: {linha['material']}")
             if pd.notna(linha["notas"]):
                 st.write(linha["notas"])
-            if pd.notna(linha["video_url"]) and str(linha["video_url"]).startswith("http"):
+            if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
                 st.video(linha["video_url"])
 
-# --- ABA 2: PLANO INDIVIDUAL ---
+# --- ABA 2: PLANOS DE TREINO ---
 with aba_plano:
     if planos.empty:
-        st.info("Ainda não existem planos individuais carregados.")
+        st.info("Ainda não existem planos de treino carregados.")
     else:
         jogadores = sorted(planos["jogador"].unique())
-        jogador_selecionado = st.selectbox("Seleciona o teu nome:", jogadores)
+        jogador_selecionado = st.selectbox("Seleciona o plano:", jogadores)
 
         treino_jogador = planos[planos["jogador"] == jogador_selecionado]
         dados_completos = pd.merge(treino_jogador, exercicios, on="exercicio", how="left")
@@ -177,7 +177,7 @@ with aba_plano:
                 st.markdown(f"**Prescrição:** {linha['series_reps']} | **Descanso:** {linha['descanso']}")
                 if pd.notna(linha["notas"]):
                     st.info(f"Foco técnico: {linha['notas']}")
-                if pd.notna(linha["video_url"]) and str(linha["video_url"]).startswith("http"):
+                if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
                     st.video(linha["video_url"])
                 else:
                     st.caption("Vídeo de demonstração em breve.")
