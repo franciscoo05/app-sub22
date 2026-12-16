@@ -86,27 +86,23 @@ st.markdown("""
         fill: #111111 !important;
     }
 
-/* Cartões do Plano Individual em branco sólido com letra preta */
-    html body [data-testid="stVerticalBlockBorderWrapper"],
-    html body [data-testid="stVerticalBlockBorderWrapper"] > div,
-    html body [data-border="true"],
-    html body div[data-testid="stVerticalBlock"][data-border="true"] {
+/* Cartões do Plano Individual (quadrado inteiro) em branco sólido com letra preta */
+    html body [data-baseweb="tab-panel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) {
         background-color: #FFFFFF !important;
         border-radius: 12px !important;
         border: none !important;
-        padding: 16px !important;
+        padding: 18px !important;
     }
-    html body [data-border="true"] *,
-    html body [data-testid="stVerticalBlockBorderWrapper"] * {
+    html body [data-baseweb="tab-panel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Caixa do "Foco técnico" limpa (sem fundo azul) */
+    /* Caixa do "Foco técnico" destacada dentro do cartão branco */
     html body div[data-testid="stAlert"] div[data-baseweb="notification"],
     html body [data-testid="stAlert"] > div,
     html body div[data-baseweb="notification"] {
-        background-color: #F8FAFC !important;
+        background-color: #F3F4F6 !important;
         border: 1px solid #E5E7EB !important;
         border-left: 4px solid #007A18 !important;
         border-radius: 8px !important;
