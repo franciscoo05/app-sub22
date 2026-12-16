@@ -170,8 +170,13 @@ with aba_biblioteca:
             st.caption(f"Material: {linha['material']}")
             if pd.notna(linha["notas"]):
                 st.write(linha["notas"])
-            if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
-                st.video(linha["video_url"])
+            video_link = str(linha["video_url"]).strip() if pd.notna(linha["video_url"]) else ""
+            if video_link.startswith("videos/"):
+                _, col_vid, _ = st.columns([1, 1.3, 1])
+                with col_vid:
+                    st.video(video_link)
+            elif video_link.startswith("http"):
+                st.video(video_link)
 
 # --- ABA 2: PLANOS DE TREINO ---
 with aba_plano:
