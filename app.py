@@ -203,7 +203,12 @@ with aba_plano:
                     st.markdown(f"**Prescrição:** {linha['series_reps']} | **Descanso:** {linha['descanso']}")
                     if pd.notna(linha["notas"]):
                         st.info(f"Foco técnico: {linha['notas']}")
-                    if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
-                        st.video(linha["video_url"])
+                    video_link = str(linha["video_url"]).strip() if pd.notna(linha["video_url"]) else ""
+                    if video_link.startswith("videos/"):
+                        _, col_vid, _ = st.columns([1, 1.3, 1])
+                        with col_vid:
+                            st.video(video_link)
+                    elif video_link.startswith("http"):
+                        st.video(video_link)
                     else:
                         st.caption("Vídeo de demonstração em breve.")
