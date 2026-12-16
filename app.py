@@ -86,28 +86,33 @@ st.markdown("""
         fill: #111111 !important;
     }
 
-    /* Cartões do Plano Individual em branco com letra preta */
-    html body div[data-testid="stVerticalBlockBorderWrapper"] {
+/* Cartões do Plano Individual em branco sólido com letra preta */
+    html body [data-testid="stVerticalBlockBorderWrapper"],
+    html body [data-testid="stVerticalBlockBorderWrapper"] > div,
+    html body [data-border="true"],
+    html body div[data-testid="stVerticalBlock"][data-border="true"] {
         background-color: #FFFFFF !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         border: none !important;
+        padding: 16px !important;
     }
-    html body div[data-testid="stVerticalBlockBorderWrapper"] * {
+    html body [data-border="true"] *,
+    html body [data-testid="stVerticalBlockBorderWrapper"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
 
-    /* Caixas de aviso e foco técnico em branco com letra preta */
-    html body [data-testid="stAlert"],
-    html body [data-testid="stNotification"],
-    html body div[role="alert"] {
-        background-color: #FFFFFF !important;
-        border-radius: 10px !important;
-        border: none !important;
+    /* Caixa do "Foco técnico" limpa (sem fundo azul) */
+    html body div[data-testid="stAlert"] div[data-baseweb="notification"],
+    html body [data-testid="stAlert"] > div,
+    html body div[data-baseweb="notification"] {
+        background-color: #F8FAFC !important;
+        border: 1px solid #E5E7EB !important;
+        border-left: 4px solid #007A18 !important;
+        border-radius: 8px !important;
     }
-    html body [data-testid="stAlert"] *,
-    html body [data-testid="stNotification"] *,
-    html body div[role="alert"] * {
+    html body div[data-testid="stAlert"] *,
+    html body div[data-baseweb="notification"] * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
