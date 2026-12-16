@@ -124,7 +124,7 @@ planos = pd.read_csv(URL_PLANOS).dropna(subset=["jogador"])
 
 col_logo, col_titulo = st.columns([1, 5])
 with col_logo:
-    st.image("logo.png", width=65)
+    st.image("logo.png", width=100)
 with col_titulo:
     st.title("GDA Performance e Treinos")
 
