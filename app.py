@@ -118,6 +118,19 @@ st.markdown("""
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
+    /* Limitar a altura dos vídeos verticais locais (.mp4) e centrá-los no cartão */
+    html body [data-testid="stVideo"]:has(video) {
+        height: auto !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    html body [data-testid="stVideo"] video {
+        max-height: 420px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 8px !important;
+    }
     </style>
 """, unsafe_allow_html=True)
 SHEET_ID = "15-eME43HfU43bTaHRmsgWFfq2Rq-Hetd4RZs3Mwh3ME"
