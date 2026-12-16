@@ -87,13 +87,19 @@ st.markdown("""
     }
 
 /* Cartões do Plano Individual (quadrado inteiro) em branco sólido com letra preta */
-    html body [data-baseweb="tab-panel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) {
+    html body div[role="tabpanel"] div[data-testid="stLayoutWrapper"]:has(h3):not(:has([data-testid="stSelectbox"])) {
+        background-color: #FFFFFF !important;
+        border-radius: 12px !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+    html body div[role="tabpanel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) {
         background-color: #FFFFFF !important;
         border-radius: 12px !important;
         border: none !important;
         padding: 18px !important;
     }
-    html body [data-baseweb="tab-panel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) * {
+    html body div[role="tabpanel"] div[data-testid="stVerticalBlock"]:has(h3):not(:has([data-testid="stSelectbox"])) * {
         color: #111111 !important;
         -webkit-text-fill-color: #111111 !important;
     }
