@@ -166,18 +166,26 @@ with aba_plano:
         st.info("Ainda não existem planos de treino carregados.")
     else:
         jogadores = sorted(planos["jogador"].unique())
-        jogador_selecionado = st.selectbox("Seleciona o plano:", jogadores)
+        jogador_selecionado = st.selectbox(
+            "Seleciona o plano:",
+            jogadores,
+            index=None,
+            placeholder="Escolhe um plano..."
+        )
 
-        treino_jogador = planos[planos["jogador"] == jogador_selecionado]
-        dados_completos = pd.merge(treino_jogador, exercicios, on="exercicio", how="left")
+        if jogador_selecionado is None:
+            st.info("Nenhum plano selecionado.")
+        else:
+            treino_jogador = planos[planos["jogador"] == jogador_selecionado]
+            dados_completos = pd.merge(treino_jogador, exercicios, on="exercicio", how="left")
 
-        for _, linha in dados_completos.iterrows():
-            with st.container(border=True):
-                st.subheader(linha["exercicio"])
-                st.markdown(f"**Prescrição:** {linha['series_reps']} | **Descanso:** {linha['descanso']}")
-                if pd.notna(linha["notas"]):
-                    st.info(f"Foco técnico: {linha['notas']}")
-                if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
-                    st.video(linha["video_url"])
-                else:
-                    st.caption("Vídeo de demonstração em breve.")
+            for _, linha in dados_completos.iterrows():
+                with st.container(border=True):
+                    st.subheader(linha["exercicio"])
+                    st.markdown(f"**Prescrição:** {linha['series_reps']} | **Descanso:** {linha['descanso']}")
+                    if pd.notna(linha["notas"]):
+                        st.info(f"Foco técnico: {linha['notas']}")
+                    if pd.notna(linha["video_url"]) and str(linha["video_url"]).strip().startswith(("http", "videos/")):
+                        st.video(linha["video_url"])
+                    else:
+                        st.caption("Vídeo de demonstração em breve.")
